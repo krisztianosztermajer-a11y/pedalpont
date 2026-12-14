@@ -1,0 +1,61 @@
+/* Modern réteg – a style.css után töltődik be */
+:root{--ink:#0f1a16;--green:#12805c;--dark:#0b2e23;--lime:#d4f55f;--paper:#f6f8f5;--line:#e3e9e2;--shadow:0 10px 30px rgba(15,40,30,.08);--radius:18px}
+html{scroll-behavior:smooth}
+body{background:var(--paper);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid rgba(18,128,92,.35);outline-offset:2px}
+/* Fejléc */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand-mark{background:linear-gradient(135deg,#12805c,#0b5a41);box-shadow:0 6px 14px rgba(18,128,92,.35)}
+.cart-link{background:#e8f4ec;transition:.2s}.cart-link:hover{background:#d9eddf}
+/* Gombok */
+.btn{border-radius:999px;padding:13px 24px;box-shadow:0 6px 16px rgba(18,128,92,.22);transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(18,128,92,.28)}
+.btn-outline,.btn-lime{box-shadow:none}.btn-lime{box-shadow:0 8px 20px rgba(212,245,95,.3)}.btn-small{padding:10px 16px}
+/* Hero */
+.hero{background:radial-gradient(900px 400px at 85% 10%,rgba(212,245,95,.18),transparent 60%),radial-gradient(700px 400px at 0 100%,rgba(18,128,92,.55),transparent 60%),var(--dark);min-height:430px}
+.hero h1{letter-spacing:-2.5px}
+.hero-wheel{opacity:.1;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(342deg)}}
+.hero-stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+.hero-stats strong{display:block;font:800 22px Manrope;color:#fff}.hero-stats span{font-size:12px;color:#9dbfae}
+/* Kategória-gombok és szűrők */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:#fff;border:1px solid var(--line);padding:9px 15px;border-radius:999px;font-size:13px;color:#4b5b53;transition:.2s}
+.chip small{color:#98a79f;margin-left:3px}.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.active{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.chip.active small{color:#bfe3d2}
+.filters input,.filters select{border-radius:999px;padding:13px 18px;border:1px solid var(--line);background:#fff}
+.filters input:focus,.filters select:focus,.part-form input:focus,.part-form textarea:focus,.auth-card input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(18,128,92,.12);outline:0}
+/* Termékkártyák */
+.product-card{border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,40,30,.04);display:flex;flex-direction:column}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.product-image{overflow:hidden;height:210px}.product-image img{transition:transform .5s}.product-card:hover .product-image img{transform:scale(1.06)}
+.product-info{display:flex;flex-direction:column;flex:1}.product-info h3{margin-bottom:12px}.product-bottom{margin-top:auto}
+.category{backdrop-filter:blur(6px);background:rgba(255,255,255,.92)}
+.badge{position:absolute;top:13px;right:13px;padding:6px 10px;border-radius:999px;font-size:10px;font-weight:700}
+.badge-low{background:#fff3cf;color:#8a6410}.badge-out{background:#1f2a25;color:#fff}
+.quick-add .btn{box-shadow:none;background:#e8f4ec;color:var(--green)}.quick-add .btn:hover{background:var(--green);color:#fff}.quick-add .btn:disabled{background:#eee;color:#999;transform:none}
+/* Lapozás, kapcsolódó termékek */
+.pager{display:flex;justify-content:center;gap:6px;margin-top:36px;flex-wrap:wrap}
+.pg{min-width:40px;height:40px;display:grid;place-items:center;padding:0 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:#4b5b53}
+a.pg:hover{border-color:var(--green);color:var(--green)}.pg.active{background:var(--green);border-color:var(--green);color:#fff}.pg.disabled{opacity:.4}
+.related{margin-top:64px}.related h2{font:800 24px Manrope;letter-spacing:-.8px;margin:0 0 20px}
+/* Panelek, táblák, rendelések */
+.panel,.stat-card,.cart-table,.auth-card,.success-card{border-radius:var(--radius);box-shadow:0 1px 2px rgba(15,40,30,.04)}
+.auth-card{box-shadow:var(--shadow)}tbody tr:hover{background:#f8faf7}
+.stat-card{transition:.2s}.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.order-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+.order-card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:18px 20px}
+.order-card summary::-webkit-details-marker{display:none}.order-card summary small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+.order-card[open] summary{border-bottom:1px solid var(--line);background:#fafcf9}.order-total{font:800 16px Manrope;color:var(--green)}
+.order-body{padding:6px 20px 16px}
+/* Értesítések (felül jobbra lebegnek, maguktól eltűnnek) */
+.flash-wrap{position:fixed;top:92px;right:20px;margin:0;padding:0;max-width:380px;z-index:60;display:grid;gap:10px}
+.flash-wrap .alert{box-shadow:0 12px 30px rgba(15,40,30,.15);border-radius:14px;padding:14px 18px;transition:opacity .5s,transform .5s;animation:slide .35s ease}
+.flash-wrap .alert.hide{opacity:0;transform:translateX(30px);pointer-events:none}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+/* Lábléc */
+footer{background:var(--dark);border:0;color:#9dbfae;padding-top:38px;padding-bottom:38px}footer strong{color:#fff}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}.foot-links a{color:#c6d5cd;font-size:13px}.foot-links a:hover{color:var(--lime)}
+.container,.auth-wrap{animation:fade .45s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:620px){.flash-wrap{left:12px;right:12px;max-width:none;top:auto;bottom:16px}.order-card summary{grid-template-columns:1fr auto}.order-total{grid-column:1/-1}.hero-stats{gap:22px}.topbar{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
