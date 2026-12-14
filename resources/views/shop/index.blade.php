@@ -94,28 +94,40 @@
 </main>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
     const storageKey = 'pedalpont_shop_scroll_y';
-    const savedY = sessionStorage.getItem(storageKey);
 
-    if (savedY !== null) {
-        sessionStorage.removeItem(storageKey);
-        requestAnimationFrame(function () {
-            window.scrollTo({ top: parseInt(savedY, 10), behavior: 'instant' });
-        });
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
     }
 
-    document.querySelectorAll('form.filters').forEach(function (form) {
-        form.addEventListener('submit', function () {
-            sessionStorage.setItem(storageKey, String(window.scrollY));
-        });
+    function saveScrollPosition() {
+        sessionStorage.setItem(storageKey, String(window.scrollY));
+    }
+
+    document.querySelectorAll('form.filters, form.quick-add').forEach(function (form) {
+        form.addEventListener('submit', saveScrollPosition);
+
+        const sortSelect = form.querySelector('select[name="sort"]');
+        if (sortSelect) {
+            sortSelect.addEventListener('change', saveScrollPosition);
+        }
     });
 
     document.querySelectorAll('.filter-panel .chips a').forEach(function (link) {
-        link.addEventListener('click', function () {
-            sessionStorage.setItem(storageKey, String(window.scrollY));
-        });
+        link.addEventListener('click', saveScrollPosition);
     });
-});
+
+    window.addEventListener('load', function () {
+        const savedY = sessionStorage.getItem(storageKey);
+        if (savedY !== null) {
+            sessionStorage.removeItem(storageKey);
+            const targetY = parseInt(savedY, 10);
+            setTimeout(function () {
+                window.scrollTo({ top: targetY, behavior: 'instant' });
+            }, 0);
+        }
+    });
+})();
 </script>
 @endsection
