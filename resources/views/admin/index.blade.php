@@ -1,17 +1,20 @@
 @extends('layouts.app')
 @section('title', 'Admin')
 @section('content')
-<main class="container admin-container">
-    <div class="admin-heading">
-        <div><p class="eyebrow">KEZELŐPULT</p><h1>Webshop kezelése</h1></div>
+<main class="container admin-container modern-admin-container">
+    <div class="admin-heading modern-admin-heading">
+        <div>
+            <p class="eyebrow">KEZELŐPULT</p>
+            <h1>Webshop kezelése</h1>
+        </div>
         <a class="btn btn-outline btn-small" href="{{ route('home') }}">Weboldal megtekintése</a>
     </div>
 
-    <div class="admin-tabs">
+    <nav class="admin-tabs modern-admin-tabs" aria-label="Admin fülek">
         <a href="{{ route('admin') }}" @class(['selected' => $tab === 'overview'])>Áttekintés</a>
         <a href="{{ route('admin', ['tab' => 'products']) }}" @class(['selected' => $tab === 'products'])>Termékek</a>
         <a href="{{ route('admin', ['tab' => 'orders']) }}" @class(['selected' => $tab === 'orders'])>Rendelések</a>
-    </div>
+    </nav>
 
     @if ($tab === 'overview')
         @include('admin._overview')
