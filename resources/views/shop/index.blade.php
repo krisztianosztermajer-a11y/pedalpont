@@ -92,4 +92,30 @@
         </div>
     @endif
 </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const storageKey = 'pedalpont_shop_scroll_y';
+    const savedY = sessionStorage.getItem(storageKey);
+
+    if (savedY !== null) {
+        sessionStorage.removeItem(storageKey);
+        requestAnimationFrame(function () {
+            window.scrollTo({ top: parseInt(savedY, 10), behavior: 'instant' });
+        });
+    }
+
+    document.querySelectorAll('form.filters').forEach(function (form) {
+        form.addEventListener('submit', function () {
+            sessionStorage.setItem(storageKey, String(window.scrollY));
+        });
+    });
+
+    document.querySelectorAll('.filter-panel .chips a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            sessionStorage.setItem(storageKey, String(window.scrollY));
+        });
+    });
+});
+</script>
 @endsection
